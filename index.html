@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>[PRODUCT_NAME] Agent Permission Console</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <img src="./permission-mark.svg" alt="" class="brand-mark" />
+          <div>
+            <p class="eyebrow">[COMPANY_NAME]</p>
+            <h1>[PRODUCT_NAME]</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <button class="nav-item is-active" type="button" aria-current="page">
+            <span class="nav-icon">▦</span>
+            Permissions
+          </button>
+          <button class="nav-item" type="button">
+            <span class="nav-icon">⌁</span>
+            MCP Checks
+          </button>
+          <button class="nav-item" type="button">
+            <span class="nav-icon">◷</span>
+            Audit Trail
+          </button>
+          <button class="nav-item" type="button">
+            <span class="nav-icon">⚙</span>
+            Settings
+          </button>
+        </nav>
+
+        <section class="placeholder-panel" aria-label="Launch placeholders">
+          <p class="panel-title">Launch Details</p>
+          <dl>
+            <div>
+              <dt>Domain</dt>
+              <dd>[YOUR_DOMAIN]</dd>
+            </div>
+            <div>
+              <dt>MCP URL</dt>
+              <dd>https://mcp.[YOUR_DOMAIN]</dd>
+            </div>
+            <div>
+              <dt>Owner</dt>
+              <dd>[OWNER_NAME]</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Agent Access Policy</p>
+            <h2>Vertical permission stack</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="resetButton" type="button" title="Reset demo state" aria-label="Reset demo state">↺</button>
+            <button class="primary-button" id="exportButton" type="button">Export Policy</button>
+          </div>
+        </header>
+
+        <section class="control-strip" aria-label="Agent controls">
+          <label class="field">
+            <span>Agent</span>
+            <select id="agentSelect">
+              <option value="agent-research">[AGENT_NAME_1] Research Agent</option>
+              <option value="agent-ops">[AGENT_NAME_2] Operations Agent</option>
+              <option value="agent-code">[AGENT_NAME_3] Coding Agent</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Environment</span>
+            <select id="environmentSelect">
+              <option>[ENVIRONMENT_NAME] Demo Sandbox</option>
+              <option>[ENVIRONMENT_NAME] Staging</option>
+              <option>[ENVIRONMENT_NAME] Production</option>
+            </select>
+          </label>
+
+          <div class="status-card" aria-live="polite">
+            <span class="status-dot"></span>
+            <div>
+              <strong id="allowedCount">0 allowed</strong>
+              <small>Default deny · explicit grants only</small>
+            </div>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="stack-panel" aria-label="Permission stack">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Policy Layers</p>
+                <h3>OS to application controls</h3>
+              </div>
+              <span class="policy-chip" id="policyVersion">Policy v1</span>
+            </div>
+
+            <div id="permissionStack" class="permission-stack"></div>
+          </section>
+
+          <aside class="inspector" aria-label="MCP permission inspector">
+            <section class="inspector-section">
+              <p class="eyebrow">MCP Tool</p>
+              <h3>permission.check</h3>
+              <p class="muted">
+                Agents can ask one yes/no question at a time. This demo generates the response from the toggles on the left.
+              </p>
+
+              <label class="field">
+                <span>Permission</span>
+                <select id="permissionSelect"></select>
+              </label>
+
+              <label class="field">
+                <span>Resource</span>
+                <input id="resourceInput" value="[RESOURCE_OR_URL]" />
+              </label>
+
+              <label class="field">
+                <span>Action</span>
+                <input id="actionInput" value="[ACTION_NAME]" />
+              </label>
+
+              <button class="primary-button full-width" id="checkButton" type="button">Run Check</button>
+            </section>
+
+            <section class="response-box" aria-label="MCP response">
+              <div class="response-header">
+                <span>JSON Response</span>
+                <span id="decisionPill" class="decision-pill">pending</span>
+              </div>
+              <pre id="mcpResponse"></pre>
+            </section>
+
+            <section class="inspector-section compact">
+              <p class="panel-title">Integration Placeholders</p>
+              <ul class="placeholder-list">
+                <li><span>Auth provider</span><strong>[AUTH_PROVIDER]</strong></li>
+                <li><span>Database</span><strong>[DATABASE_PROVIDER]</strong></li>
+                <li><span>Support email</span><strong>[SUPPORT_EMAIL]</strong></li>
+                <li><span>Repo URL</span><strong>[GITHUB_REPO_URL]</strong></li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
